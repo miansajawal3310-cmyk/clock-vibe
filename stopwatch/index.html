@@ -29,7 +29,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="/assets/site.css" as="style">
-<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{--fg:#fff;box-sizing:border-box}
 *{box-sizing:inherit;margin:0}
@@ -110,6 +109,7 @@ a.n[aria-current=page]{border-color:#fff}
 footer nav{display:flex;justify-content:center;gap:16px;margin-bottom:10px}
 footer nav a{font-size:.85rem}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="pg" style="--tac:#4ade80">
 <header><div class="logo"><a href="/">Clock<i>Vibe</i></a></div><nav style="display:flex"><a class="n" href="/">Online Clock</a><a class="n" href="/world-clock/">World Clock</a><a class="n" href="/timer/">Timer</a><a class="n" href="/stopwatch/" aria-current="page">Stopwatch</a></nav></header>
@@ -145,7 +145,7 @@ const go=()=>{if(W.run)W.t+=Date.now()-W.s;else W.s=Date.now();W.run=!W.run;$('#
 const lap=()=>{const e=el();if(!e)return;const li=document.createElement('li');li.innerHTML=`<span>Lap ${$('#laps').children.length+1}</span><span>${fmt(e-lastLap)}</span><span>${fmt(e)}</span>`;lastLap=e;$('#laps').prepend(li)};
 const rs=()=>{W={t:0,run:false,s:0};lastLap=0;$('#laps').innerHTML='';$('#swgo').textContent='Start'};
 $('#swgo').onclick=go;$('#swlap').onclick=lap;$('#swrs').onclick=rs;
-addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();go()}else if(e.key==='l'||e.key==='L')lap();else if(e.key==='r'||e.key==='R')rs()});
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|A|SUMMARY/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();go()}else if(e.key==='l'||e.key==='L')lap();else if(e.key==='r'||e.key==='R')rs()});
 function tick(){const t=fmt(el());$('#swt').textContent=t;document.title=W.run?t+' – Online Stopwatch | ClockVibe':'Online Stopwatch with Lap Times – Free | ClockVibe'}
 tick();setInterval(tick,30);
 </script>

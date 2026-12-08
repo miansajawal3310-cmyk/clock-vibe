@@ -125,8 +125,8 @@
 }
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/site.css" as="style">
 <style>
 :root{--fg:#fff;box-sizing:border-box}
 *{box-sizing:inherit;margin:0}
@@ -191,6 +191,7 @@ header .logo a{color:inherit;text-decoration:none}
 @media(max-width:600px){nav{display:none}}
 @media(prefers-reduced-motion:reduce){section::before,section::after{animation:none}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <header>
@@ -261,7 +262,7 @@ $('#bsec').onclick=()=>{S.sec=!S.sec;save();ui()};
 
 const fs=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await $('#clock').requestFullscreen();navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}}catch(e){}};
 $('#bfs').onclick=fs;$('#clock').ondblclick=fs;
-addEventListener('keydown',e=>{if(e.key==='f'&&!/INPUT/.test(e.target.tagName))fs()});
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))fs()});
 let idle;const wake=()=>{document.body.classList.remove('hide');clearTimeout(idle);idle=setTimeout(()=>document.fullscreenElement&&document.body.classList.add('hide'),4000)};
 ['mousemove','touchstart','keydown'].forEach(v=>addEventListener(v,wake));
 
@@ -271,10 +272,10 @@ $('#wgrid').innerHTML=CITIES.map(([n],i)=>`<div class="card"><b>${n}<q id="wi${i
 const C=565.5;let T={total:1500,left:1500,run:false,end:0};
 const setT=m=>{T={total:m*60,left:m*60,run:false,end:0};$('#tgo').textContent='Start'};
 $$('#presets [data-m]').forEach(b=>b.onclick=()=>{$$('#presets [data-m]').forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true');$('#cm').value='';setT(+b.dataset.m)});
-$('#cm').oninput=e=>{const m=+e.target.value;if(m>0){$$('#presets [data-m]').forEach(x=>x.removeAttribute('aria-pressed'));setT(m)}};
+$('#cm').oninput=e=>{const m=Math.min(999,Math.floor(+e.target.value));if(m>0){$$('#presets [data-m]').forEach(x=>x.removeAttribute('aria-pressed'));setT(m)}};
 $('#tgo').onclick=()=>{if(T.left<=0)setT(T.total/60);T.run=!T.run;if(T.run)T.end=Date.now()+T.left*1000;$('#tgo').textContent=T.run?'Pause':'Start'};
 $('#trs').onclick=()=>setT(T.total/60);
-function beep(){try{const a=new AudioContext();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}}
+function beep(){try{const a=new AudioContext();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)});setTimeout(()=>a.close().catch(()=>{}),1200)}catch(e){}}
 
 let W={t:0,run:false,s:0},lastLap=0;
 const el=()=>W.t+(W.run?Date.now()-W.s:0);
@@ -302,7 +303,7 @@ function tick(){
  const L=Math.ceil(T.left);$('#tt').textContent=pad(Math.floor(L/60))+':'+pad(L%60);
  $('#pr').style.strokeDashoffset=C*(1-T.left/T.total);$('.ring').classList.toggle('on',T.run);
  $('#swt').textContent=fmt(el());
- document.title=T.run?$('#tt').textContent+' - ClockVibe':'Online Digital Clock with Seconds | ClockVibe';
+ document.title=T.run?$('#tt').textContent+' - ClockVibe':'Online Digital Clock with Seconds – Free | ClockVibe';
 }
 ui();tick();setInterval(tick,50);
 </script>

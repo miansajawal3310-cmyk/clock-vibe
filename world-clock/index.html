@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>World Clock Online – Live Time in 24 Cities (With Seconds)</title>
 <meta name="description" content="Free world clock online with seconds. See the live time in 24 cities – Karachi, Dubai, London, New York, Tokyo and more. Auto daylight saving, no sign-up.">
+<meta name="keywords" content="world clock, world clock online, time zones, current time, international clock, time in Karachi, time in Dubai, time in London, time in New York">
 <link rel="canonical" href="https://digialclockvibe.online/world-clock/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="author" content="ClockVibe">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#140d2a">
@@ -27,7 +29,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="/assets/site.css" as="style">
-<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{--fg:#fff;box-sizing:border-box}
 *{box-sizing:inherit;margin:0}
@@ -107,11 +108,8 @@ header .logo a{color:inherit;text-decoration:none}
 a.n[aria-current=page]{border-color:#fff}
 footer nav{display:flex;justify-content:center;gap:16px;margin-bottom:10px}
 footer nav a{font-size:.85rem}
-.world-toolbar{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:22px}
-.world-search{width:min(320px,90vw);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 18px;color:inherit;font:inherit;font-size:.9rem;text-align:center}
-.world-search::placeholder{color:rgba(255,255,255,.5)}
-.grid .card span{font-size:clamp(1.6rem,6vw,2rem)}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="pg" style="--tac:#5eead4">
 <header><div class="logo"><a href="/">Clock<i>Vibe</i></a></div><nav style="display:flex"><a class="n" href="/">Online Clock</a><a class="n" href="/world-clock/" aria-current="page">World Clock</a><a class="n" href="/timer/">Timer</a><a class="n" href="/stopwatch/">Stopwatch</a></nav></header>
@@ -124,6 +122,7 @@ footer nav a{font-size:.85rem}
   <div class="row"><button class="chip" id="b24" aria-pressed="false">24-hour time</button></div>
  </div>
  <div class="grid" id="wgrid"></div>
+ <p id="noCities" class="empty-msg" hidden>No matching cities found.</p>
 </section>
 <section class="txt"><article>
 <h2>Current time in cities around the world</h2>
@@ -149,7 +148,7 @@ footer nav a{font-size:.85rem}
 <p><a href="/">Digital clock with seconds</a> · <a href="/timer/">Online countdown timer</a> · <a href="/stopwatch/">Online stopwatch</a></p>
 
 <h2>World Clock – Frequently Asked Questions</h2>
-
+<div class="faqs">
 <details>
 <summary>What is an online world clock?</summary>
 <p>An online world clock shows the current local time in different cities and countries around the world. ClockVibe lets you check many time zones in one place.</p>
@@ -184,17 +183,21 @@ footer nav a{font-size:.85rem}
 <summary>Is the world clock free?</summary>
 <p>Yes. It is free, has no ads, needs no sign-up and works on phones, tablets and computers.</p>
 </details>
-
+</div>
 </article></section>
 <footer><nav><a href="/">Online Clock</a><a href="/world-clock/">World Clock</a><a href="/timer/">Countdown Timer</a><a href="/stopwatch/">Online Stopwatch</a></nav>ClockVibe · Free online clock, world clock, timer and stopwatch · No ads, no login</footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0');
-const CITIES=[["Karachi", "Asia/Karachi"], ["Lahore", "Asia/Karachi"], ["Dubai", "Asia/Dubai"], ["Riyadh", "Asia/Riyadh"], ["London", "Europe/London"], ["Paris", "Europe/Paris"], ["Berlin", "Europe/Berlin"], ["Istanbul", "Europe/Istanbul"], ["Moscow", "Europe/Moscow"], ["New York", "America/New_York"], ["Chicago", "America/Chicago"], ["Los Angeles", "America/Los_Angeles"], ["Toronto", "America/Toronto"], ["Delhi", "Asia/Kolkata"], ["Dhaka", "Asia/Dhaka"], ["Bangkok", "Asia/Bangkok"], ["Singapore", "Asia/Singapore"], ["Hong Kong", "Asia/Hong_Kong"], ["Tokyo", "Asia/Tokyo"], ["Sydney", "Australia/Sydney"], ["Melbourne", "Australia/Melbourne"], ["Auckland", "Pacific/Auckland"], ["Cairo", "Africa/Cairo"], ["Johannesburg", "Africa/Johannesburg"]]; let h24=false;
+const CITIES=[["Karachi", "Asia/Karachi"], ["Lahore", "Asia/Karachi"], ["Dubai", "Asia/Dubai"], ["Riyadh", "Asia/Riyadh"], ["London", "Europe/London"], ["Paris", "Europe/Paris"], ["Berlin", "Europe/Berlin"], ["Istanbul", "Europe/Istanbul"], ["Moscow", "Europe/Moscow"], ["New York", "America/New_York"], ["Chicago", "America/Chicago"], ["Los Angeles", "America/Los_Angeles"], ["Toronto", "America/Toronto"], ["Delhi", "Asia/Kolkata"], ["Dhaka", "Asia/Dhaka"], ["Bangkok", "Asia/Bangkok"], ["Singapore", "Asia/Singapore"], ["Hong Kong", "Asia/Hong_Kong"], ["Tokyo", "Asia/Tokyo"], ["Sydney", "Australia/Sydney"], ["Melbourne", "Australia/Melbourne"], ["Auckland", "Pacific/Auckland"], ["Cairo", "Africa/Cairo"], ["Johannesburg", "Africa/Johannesburg"]];
+let S={h24:false,sec:true};try{Object.assign(S,JSON.parse(localStorage.cv2||'{}'))}catch(e){}
+let h24=!!S.h24;
 $('#wgrid').innerHTML=CITIES.map(([n],i)=>`<div class="card"><b>${n}<q id="wi${i}" style="quotes:none"></q></b><span id="w${i}"></span><em id="wd${i}"></em><div class="bar"><i id="wb${i}"></i></div></div>`).join('');
-$('#b24').onclick=()=>{h24=!h24;$('#b24').setAttribute('aria-pressed',h24)};
+$('#b24').setAttribute('aria-pressed',h24);
+$('#b24').onclick=()=>{h24=!h24;S.h24=h24;try{localStorage.cv2=JSON.stringify(S)}catch(e){}$('#b24').setAttribute('aria-pressed',h24);tick()};
 $('#worldSearch').oninput=e=>{
- const q=e.target.value.trim().toLowerCase();
- $$('.card').forEach((card,i)=>card.hidden=!CITIES[i][0].toLowerCase().includes(q)&&!CITIES[i][1].toLowerCase().includes(q));
+ const q=e.target.value.trim().toLowerCase();let shown=0;
+ $$('.card').forEach((card,i)=>{const match=CITIES[i][0].toLowerCase().includes(q)||CITIES[i][1].toLowerCase().includes(q);card.hidden=!match;if(match)shown++});
+ $('#noCities').hidden=shown>0;
 };
 function tick(){const d=new Date();CITIES.forEach(([n,z],i)=>{
  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'numeric',minute:'numeric',hour12:false}).formatToParts(d).map(x=>[x.type,x.value]));

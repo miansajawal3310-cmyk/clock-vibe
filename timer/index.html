@@ -29,7 +29,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="/assets/site.css" as="style">
-<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{--fg:#fff;box-sizing:border-box}
 *{box-sizing:inherit;margin:0}
@@ -110,6 +109,7 @@ a.n[aria-current=page]{border-color:#fff}
 footer nav{display:flex;justify-content:center;gap:16px;margin-bottom:10px}
 footer nav a{font-size:.85rem}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="pg" style="--tac:#ffb054">
 <header><div class="logo"><a href="/">Clock<i>Vibe</i></a></div><nav style="display:flex"><a class="n" href="/">Online Clock</a><a class="n" href="/world-clock/">World Clock</a><a class="n" href="/timer/" aria-current="page">Timer</a><a class="n" href="/stopwatch/">Stopwatch</a></nav></header>
@@ -141,10 +141,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pad
 const C=565.5;let T={total:1500,left:1500,run:false,end:0};
 const setT=m=>{T={total:m*60,left:m*60,run:false,end:0};$('#tgo').textContent='Start'};
 $$('#presets [data-m]').forEach(b=>b.onclick=()=>{$$('#presets [data-m]').forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true');$('#cm').value='';setT(+b.dataset.m)});
-$('#cm').oninput=e=>{const m=+e.target.value;if(m>0){$$('#presets [data-m]').forEach(x=>x.removeAttribute('aria-pressed'));setT(m)}};
+$('#cm').oninput=e=>{const m=Math.min(999,Math.floor(+e.target.value));if(m>0){$$('#presets [data-m]').forEach(x=>x.removeAttribute('aria-pressed'));setT(m)}};
 $('#tgo').onclick=()=>{if(T.left<=0)setT(T.total/60);T.run=!T.run;if(T.run)T.end=Date.now()+T.left*1000;$('#tgo').textContent=T.run?'Pause':'Start'};
 $('#trs').onclick=()=>setT(T.total/60);
-function beep(){try{const a=new AudioContext();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}}
+function beep(){try{const a=new AudioContext();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)});setTimeout(()=>a.close().catch(()=>{}),1200)}catch(e){}}
 function tick(){
  if(T.run){T.left=Math.max(0,(T.end-Date.now())/1000);if(!T.left){T.run=false;$('#tgo').textContent='Restart';beep()}}
  const L=Math.ceil(T.left),s=pad(Math.floor(L/60))+':'+pad(L%60);$('#tt').textContent=s;
