@@ -42,5 +42,25 @@
       <image:title>Online Stopwatch with Lap Times – Free | ClockVibe</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://digialclockvibe.online/pomodoro/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://digialclockvibe.online/og-image.png</image:loc>
+      <image:title>Pomodoro Timer Online – Free 25 Minute Focus Timer | ClockVibe</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://digialclockvibe.online/alarm/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://digialclockvibe.online/og-image.png</image:loc>
+      <image:title>Online Alarm Clock – Free Browser Alarm with Sound | ClockVibe</image:title>
+    </image:image>
+  </url>
 
 </urlset>

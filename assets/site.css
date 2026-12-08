@@ -204,6 +204,80 @@ body.pg .empty-msg {
   font-size: .95rem;
   padding: 18px 0 4px;
 }
+body.pg .tool-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: #344054;
+  font-size: .82rem;
+  font-weight: 600;
+  margin: 0 auto 14px;
+}
+body.pg .tool-center {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+body.pg .alarm-now {
+  font-size: clamp(2.6rem, 9vw, 5.2rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  line-height: 1.05;
+  margin: 10px auto 6px;
+}
+body.pg .alarm-date {
+  color: var(--muted);
+  font-size: .92rem;
+  margin-bottom: 20px;
+}
+body.pg .alarm-form {
+  width: min(560px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin: 6px auto 14px;
+}
+body.pg .alarm-form input,
+body.pg .alarm-form select {
+  height: 44px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  padding: 0 14px;
+  font: 600 .9rem Sora, sans-serif;
+}
+body.pg .alarm-form input[type="text"] {
+  flex: 1 1 180px;
+}
+body.pg .alarm-status {
+  width: min(560px, 100%);
+  margin: 18px auto 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-align: center;
+}
+body.pg .alarm-status strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+body.pg .alarm-status span { color: var(--muted); font-size: .88rem; }
+body.pg .alarm-status.ringing {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+body.pg .alarm-status.ringing span { color: #b91c1c; }
 
 body.pg .txt {
   min-height: auto;
@@ -348,13 +422,21 @@ body:not(.pg) footer nav a { color: #ff8fb8; }
   body.pg header {
     top: 8px;
     width: calc(100% - 16px);
+    flex-wrap: wrap;
+    padding: 6px;
   }
-  body.pg header nav { gap: 0; }
-  body.pg a.n { padding: 8px 7px; font-size: .72rem; }
+  body.pg header nav {
+    gap: 2px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    margin-left: 0;
+  }
+  body.pg a.n { padding: 7px 8px; font-size: .72rem; }
   body.pg header .logo { display: none; }
   body.pg section.tool {
     width: calc(100% - 16px);
-    margin-top: 68px;
+    margin-top: 84px;
     padding: 22px 14px;
     border-radius: 18px;
   }
