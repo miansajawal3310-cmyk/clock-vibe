@@ -117,9 +117,12 @@ footer nav a{font-size:.85rem}
  <div class="crumb"><a href="/">ClockVibe</a> › Online Timer</div>
  <h1 class="h1" style="font-size:clamp(1.5rem,4vw,2.6rem);margin-bottom:18px">Online Countdown Timer</h1>
  <p class="lead" style="margin-top:0">Set a time, press Start and get an alarm when it ends. Free, fast and no sign-up.</p>
- <div class="ring"><svg viewBox="0 0 200 200"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff4d7d"/></linearGradient></defs><circle class="k" cx="100" cy="100" r="76"/><circle class="t" cx="100" cy="100" r="90"/><circle class="p" id="pr" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg><div id="tt">25:00</div></div>
- <div class="row" id="presets"><button class="chip" data-m="1">1 min</button><button class="chip" data-m="5">5 min</button><button class="chip" data-m="10">10 min</button><button class="chip" data-m="15">15 min</button><button class="chip" data-m="25" aria-pressed="true">25 min</button><button class="chip" data-m="30">30 min</button><button class="chip" data-m="45">45 min</button><button class="chip" data-m="60">60 min</button><input id="cm" type="number" min="1" max="999" placeholder="Custom" aria-label="Custom minutes"></div>
- <div class="row"><button class="go" id="tgo">Start</button><button class="chip" id="trs">Reset</button></div>
+ <div class="tool-center">
+  <div class="tool-badge" id="tdone" hidden>Time's up!</div>
+  <div class="ring"><svg viewBox="0 0 200 200"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff4d7d"/></linearGradient></defs><circle class="k" cx="100" cy="100" r="76"/><circle class="t" cx="100" cy="100" r="90"/><circle class="p" id="pr" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg><div id="tt">25:00</div></div>
+  <div class="row" id="presets"><button class="chip" data-m="1">1 min</button><button class="chip" data-m="5">5 min</button><button class="chip" data-m="10">10 min</button><button class="chip" data-m="15">15 min</button><button class="chip" data-m="25" aria-pressed="true">25 min</button><button class="chip" data-m="30">30 min</button><button class="chip" data-m="45">45 min</button><button class="chip" data-m="60">60 min</button><input id="cm" type="number" min="1" max="999" placeholder="Custom" aria-label="Custom minutes"></div>
+  <div class="row"><button class="go" id="tgo">Start</button><button class="chip" id="tplus">+1 min</button><button class="chip" id="trs">Reset</button><select class="chip" id="tTone" aria-label="Timer sound"><option value="beep">Classic Beep</option><option value="chime">Gentle Chime</option><option value="pulse">Soft Pulse</option></select><button class="chip" id="ttest">Test Sound</button></div>
+ </div>
 </section>
 <section class="txt"><article>
 <h2>A free online countdown timer that works in your browser</h2>
@@ -139,14 +142,30 @@ footer nav a{font-size:.85rem}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0');
 const C=565.5;let T={total:1500,left:1500,run:false,end:0};
-const setT=m=>{T={total:m*60,left:m*60,run:false,end:0};$('#tgo').textContent='Start'};
+const setT=m=>{T={total:m*60,left:m*60,run:false,end:0};$('#tgo').textContent='Start';$('#tdone').hidden=true};
 $$('#presets [data-m]').forEach(b=>b.onclick=()=>{$$('#presets [data-m]').forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true');$('#cm').value='';setT(+b.dataset.m)});
 $('#cm').oninput=e=>{const m=Math.min(999,Math.floor(+e.target.value));if(m>0){$$('#presets [data-m]').forEach(x=>x.removeAttribute('aria-pressed'));setT(m)}};
-$('#tgo').onclick=()=>{if(T.left<=0)setT(T.total/60);T.run=!T.run;if(T.run)T.end=Date.now()+T.left*1000;$('#tgo').textContent=T.run?'Pause':'Start'};
+$('#tgo').onclick=()=>{if(T.left<=0)setT(T.total/60);T.run=!T.run;if(T.run){T.end=Date.now()+T.left*1000;$('#tdone').hidden=true}$('#tgo').textContent=T.run?'Pause':'Start'};
+$('#tplus').onclick=()=>{T.total+=60;T.left+=60;if(T.run)T.end+=60000;$('#tdone').hidden=true};
 $('#trs').onclick=()=>setT(T.total/60);
-function beep(){try{const a=new AudioContext();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)});setTimeout(()=>a.close().catch(()=>{}),1200)}catch(e){}}
+function beep(){
+ try{
+  const a=new AudioContext(),tone=$('#tTone').value;
+  const freqs=tone==='chime'?[523.25,659.25,783.99]:tone==='pulse'?[440,440]:[880,880,880];
+  freqs.forEach((f,i)=>{
+   const t=i*(tone==='chime'?.22:.35),o=a.createOscillator(),g=a.createGain();
+   o.type=tone==='chime'?'sine':tone==='pulse'?'triangle':'square';
+   o.frequency.value=f;o.connect(g);g.connect(a.destination);
+   g.gain.setValueAtTime(.18,a.currentTime+t);
+   g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.28);
+   o.start(a.currentTime+t);o.stop(a.currentTime+t+.3);
+  });
+  setTimeout(()=>a.close().catch(()=>{}),1300);
+ }catch(e){}
+}
+$('#ttest').onclick=beep;
 function tick(){
- if(T.run){T.left=Math.max(0,(T.end-Date.now())/1000);if(!T.left){T.run=false;$('#tgo').textContent='Restart';beep()}}
+ if(T.run){T.left=Math.max(0,(T.end-Date.now())/1000);if(!T.left){T.run=false;$('#tgo').textContent='Restart';$('#tdone').hidden=false;beep()}}
  const L=Math.ceil(T.left),s=pad(Math.floor(L/60))+':'+pad(L%60);$('#tt').textContent=s;
  $('#pr').style.strokeDashoffset=C*(1-T.left/T.total);$('.ring').classList.toggle('on',T.run);
  document.title=T.run?s+' – Online Timer | ClockVibe':'Online Timer – Free Countdown Timer with Alarm | ClockVibe';

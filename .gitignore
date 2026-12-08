@@ -10,5 +10,6 @@ Desktop.ini
 *.swo
 *~
 
-# Node (if ever used)
+# Node / Netlify
 node_modules/
+.netlify/

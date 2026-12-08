@@ -278,6 +278,43 @@ body.pg .alarm-status.ringing {
   color: #991b1b;
 }
 body.pg .alarm-status.ringing span { color: #b91c1c; }
+body.pg .lap-head,
+body.pg ol li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+}
+body.pg .lap-head {
+  width: min(380px, 100%);
+  margin: 18px auto 0;
+  padding: 6px 4px;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+body.pg ol { width: min(380px, 100%); margin: 0 auto; }
+body.pg ol li.lap-fast { color: #047857; font-weight: 600; }
+body.pg ol li.lap-slow { color: #b91c1c; font-weight: 600; }
+body.pg select.chip {
+  color: #344054;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font: 600 .84rem Sora, sans-serif;
+  cursor: pointer;
+}
+body.pg .card .diff {
+  display: block;
+  margin-top: 6px;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+}
 
 body.pg .txt {
   min-height: auto;
@@ -411,6 +448,49 @@ body:not(.pg) section::after {
 body:not(.pg) #faq {
   min-height: auto;
   padding: 54px 30px 70px;
+}
+body:not(.pg) #tools {
+  --bg: #0f1224;
+  --ac: #c084fc;
+  --b1: #7c3aed;
+  --b2: #ec4899;
+  min-height: auto;
+  padding: 54px 30px;
+}
+body:not(.pg) .tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+  width: min(1000px, 100%);
+}
+body:not(.pg) a.tool-card {
+  display: block;
+  text-align: left;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(14px);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+body:not(.pg) a.tool-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .11);
+}
+body:not(.pg) a.tool-card b {
+  display: block;
+  font-size: 1.02rem;
+  margin-bottom: 6px;
+  color: var(--ac);
+}
+body:not(.pg) a.tool-card span {
+  display: block;
+  font-size: .85rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .78);
 }
 body:not(.pg) footer { border: 0; background: #090b14; color: rgba(255, 255, 255, .58); opacity: 1; }
 body:not(.pg) footer nav a { color: #ff8fb8; }
