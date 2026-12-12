@@ -322,6 +322,8 @@ body.pg .txt {
   padding: 48px 20px 80px;
   text-align: left;
   scroll-snap-align: none;
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
 }
 body.pg .txt::before,
 body.pg .txt::after { display: none; }
