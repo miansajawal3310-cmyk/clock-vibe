@@ -4,7 +4,7 @@
 
   <url>
     <loc>https://digialclockvibe.online/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -12,9 +12,10 @@
       <image:title>ClockVibe - Free online clock, world clock, timer and stopwatch</image:title>
     </image:image>
   </url>
+
   <url>
     <loc>https://digialclockvibe.online/world-clock/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -22,9 +23,10 @@
       <image:title>World Clock – Current Time in 24 Cities Worldwide | ClockVibe</image:title>
     </image:image>
   </url>
+
   <url>
     <loc>https://digialclockvibe.online/timer/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -32,9 +34,10 @@
       <image:title>Online Timer – Free Countdown Timer with Alarm | ClockVibe</image:title>
     </image:image>
   </url>
+
   <url>
     <loc>https://digialclockvibe.online/stopwatch/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -42,24 +45,37 @@
       <image:title>Online Stopwatch with Lap Times – Free | ClockVibe</image:title>
     </image:image>
   </url>
+
   <url>
     <loc>https://digialclockvibe.online/pomodoro/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://digialclockvibe.online/og-image.png</image:loc>
       <image:title>Pomodoro Timer Online – Free 25 Minute Focus Timer | ClockVibe</image:title>
     </image:image>
   </url>
+
   <url>
     <loc>https://digialclockvibe.online/alarm/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://digialclockvibe.online/og-image.png</image:loc>
       <image:title>Online Alarm Clock – Free Browser Alarm with Sound | ClockVibe</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://digialclockvibe.online/10-minute-timer/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://digialclockvibe.online/og-image.png</image:loc>
+      <image:title>10 Minute Timer – Free Online Countdown with Alarm | ClockVibe</image:title>
     </image:image>
   </url>
 
